@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+ <OutputType>WinExe</OutputType>
+ <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+ <UseWindowsForms>true</UseWindowsForms>
+ <ApplicationIcon>Buddy.ico</ApplicationIcon>
+ <AssemblyName>RemoteBuddy.Phone</AssemblyName>
+ <Version>3.11.0</Version>
+ <Product>语音上屏 · 电脑接收端</Product>
+ <NuGetAudit>false</NuGetAudit>
+</PropertyGroup>
+<ItemGroup>
+  <Compile Include="../RemoteBuddy.App/Services/*.cs" />
+  <Compile Include="../RemoteBuddy.Core/**/*.cs" />
+  <Compile Include="../RemoteBuddy.Platform.Windows/Input/NativeInputSender.cs" />
+  <EmbeddedResource Include="../RemoteBuddy.Core/Localization/Strings.*.json" WithCulture="false" />
+</ItemGroup>
+</Project>

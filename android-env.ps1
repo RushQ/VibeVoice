@@ -1,0 +1,11 @@
+$ErrorActionPreference='Stop'
+$toolsRoot=if($env:VOICE_ANDROID_TOOLS){$env:VOICE_ANDROID_TOOLS}else{Join-Path $PSScriptRoot 'toolchains\android'}
+if(!$env:JAVA_HOME){$env:JAVA_HOME=Join-Path $toolsRoot 'jdk-17.0.21.1+2'}
+if(!$env:ANDROID_HOME){$env:ANDROID_HOME=Join-Path $toolsRoot 'sdk'}
+$env:PATH="$env:JAVA_HOME\bin;$env:PATH"
+$env:PYTHONUTF8='1'
+$jar="$env:ANDROID_HOME\platforms\android-35\android.jar"
+$bt="$env:ANDROID_HOME\build-tools\35.0.0"
+$apkroot="$PSScriptRoot\build\android"
+$rel="$PSScriptRoot\dist"
+$adb=Join-Path $env:ANDROID_HOME 'platform-tools\adb.exe'
