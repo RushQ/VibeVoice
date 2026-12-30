@@ -61,6 +61,12 @@ Get-Item -LiteralPath $dest|Select-Object FullName,Length
 
 
 if(!$Emulator){
+ foreach($scriptFile in @('packaging\大键启动器\Setup.ps1','tools\Start-Talk.ps1')){
+  $issues=$null
+  $scriptPath=Join-Path $PSScriptRoot $scriptFile
+  [void][System.Management.Automation.Language.Parser]::ParseFile($scriptPath,[ref]$null,[ref]$issues)
+  if($issues.Count){throw "Invalid launcher script $scriptFile - $($issues[0].Message)"}
+ }
  $helper=Join-Path $rel 'PC\大键启动器'
  New-Item -ItemType Directory -Path $helper -Force | Out-Null
  Copy-Item -Path "$PSScriptRoot\packaging\大键启动器\*" -Destination $helper -Force

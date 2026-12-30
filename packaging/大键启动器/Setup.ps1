@@ -26,4 +26,5 @@ $file=Join-Path $dest 'allowed-apks.txt'
 $old=@()
 if(Test-Path -LiteralPath $file){$old=@(Get-Content -LiteralPath $file -Encoding ASCII)}
 if($old -notcontains $valid){@($old)+@($valid)|Set-Content -LiteralPath $file -Encoding ASCII}
-'已配置本机接线恢复。请在手机解锁后打开 VibeVoice。'Copy-Item -LiteralPath "$PSScriptRoot\Start-Talk.ps1" -Destination $dest -Force
+Copy-Item -LiteralPath "$PSScriptRoot\Start-Talk.ps1" -Destination $dest -Force
+'已配置本机接线恢复。请在手机解锁后打开 VibeVoice。'
